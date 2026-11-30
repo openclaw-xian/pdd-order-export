@@ -162,3 +162,10 @@ node <skill目录>/run.mjs doctor.json
 ## 版本
 
 `VERSION` / `CHANGELOG.md`；改版维护见 `references/implementation.md`。
+
+## 并发模型
+
+- `run.mjs` 按 `concurrency` 并行跑店铺；每店一个 job、一个 space + 一个 page。
+- 下载/复制步骤用全局文件锁串行；查询/生成仍按页隔离。
+- 同一 `goodsId` 不涉及写操作；同一 profile 不要跑多个订单导出 job。
+- 并发结果按店铺独立，失败不伪造成功。
